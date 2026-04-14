@@ -11,6 +11,7 @@ export interface Subtask {
   id: string
   title: string
   completed: boolean
+  dueDate: string | null
 }
 
 export interface Task {

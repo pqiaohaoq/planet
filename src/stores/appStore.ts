@@ -32,6 +32,7 @@ interface AppState {
   reorderTasks: (status: TaskStatus, taskIds: string[]) => void
 
   addSubtask: (taskId: string, title: string) => void
+  updateSubtask: (taskId: string, subtaskId: string, data: { title?: string; dueDate?: string | null }) => void
   toggleSubtask: (taskId: string, subtaskId: string) => void
   deleteSubtask: (taskId: string, subtaskId: string) => void
 
@@ -149,11 +150,27 @@ export const useAppStore = create<AppState>((set, get) => ({
   },
 
   addSubtask: (taskId, title) => {
-    const subtask: Subtask = { id: uuid(), title, completed: false }
+    const subtask: Subtask = { id: uuid(), title, completed: false, dueDate: null }
     set((s) => ({
       tasks: s.tasks.map((t) =>
         t.id === taskId
           ? { ...t, subtasks: [...t.subtasks, subtask], updatedAt: new Date().toISOString() }
+          : t
+      ),
+    }))
+  },
+
+  updateSubtask: (taskId, subtaskId, data) => {
+    set((s) => ({
+      tasks: s.tasks.map((t) =>
+        t.id === taskId
+          ? {
+              ...t,
+              subtasks: t.subtasks.map((st) =>
+                st.id === subtaskId ? { ...st, ...data } : st
+              ),
+              updatedAt: new Date().toISOString(),
+            }
           : t
       ),
     }))

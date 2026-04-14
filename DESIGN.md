@@ -112,6 +112,7 @@ interface Subtask {
   id: string
   title: string
   completed: boolean
+  dueDate: string | null  // ISO date 或 null
 }
 ```
 
@@ -303,6 +304,7 @@ interface Subtask {
 **任务卡片 (TaskCard)**:
 - 优先级色点 + 标题
 - 标签 Badge + 子任务进度 + 截止日期
+- 有子任务时左侧显示 ▶ 折叠按钮，点击展开显示子任务列表（checkbox + 标题），默认折叠
 - 拖拽中：半透明 + 阴影 + 强调色边框
 - 点击打开详情面板
 
@@ -335,6 +337,7 @@ interface Subtask {
 
 **列表行 (TaskRow)**:
 - 表格式排列，每行显示：优先级色点+级别 | 任务标题 | 标签 | 子任务进度/截止日期
+- 有子任务时左侧显示 ▶ 折叠按钮，点击展开显示子任务列表（checkbox + 标题 + 相对截止日期），默认折叠
 - 按 status 分组，每组有折叠头部（状态色点 + 标签 + 任务数）
 - 分组展示顺序：进行中 → 待办 → 已完成
 - **支持拖拽**：行可拖拽到不同状态分组之间移动任务

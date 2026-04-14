@@ -25,7 +25,7 @@ const STATUS_OPTIONS = [
 ]
 
 export function TaskDetailPanel({ taskId }: TaskDetailPanelProps) {
-  const { tasks, updateTask, deleteTask, setSelectedTaskId, addSubtask, toggleSubtask, deleteSubtask } = useAppStore()
+  const { tasks, updateTask, deleteTask, setSelectedTaskId, addSubtask, updateSubtask, toggleSubtask, deleteSubtask } = useAppStore()
   const task = tasks.find((t) => t.id === taskId)
   const panelRef = useRef<HTMLDivElement>(null)
   const [newSubtask, setNewSubtask] = useState('')
@@ -228,6 +228,35 @@ export function TaskDetailPanel({ taskId }: TaskDetailPanelProps) {
                   >
                     {subtask.title}
                   </span>
+                  {subtask.dueDate ? (
+                    <div className="flex items-center gap-1">
+                      <input
+                        type="date"
+                        value={subtask.dueDate}
+                        onChange={(e) => updateSubtask(task.id, subtask.id, { dueDate: e.target.value || null })}
+                        className="h-6 rounded border border-border-primary bg-bg-primary px-1.5 text-[11px] text-text-secondary focus:border-accent focus:outline-none cursor-pointer"
+                      />
+                      <button
+                        onClick={() => updateSubtask(task.id, subtask.id, { dueDate: null })}
+                        className="rounded p-0.5 text-text-tertiary hover:text-priority-urgent transition-colors cursor-pointer"
+                      >
+                        <X size={10} />
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      onClick={() => {
+                        const today = new Date()
+                        const y = today.getFullYear()
+                        const m = String(today.getMonth() + 1).padStart(2, '0')
+                        const d = String(today.getDate()).padStart(2, '0')
+                        updateSubtask(task.id, subtask.id, { dueDate: `${y}-${m}-${d}` })
+                      }}
+                      className="rounded p-1 text-text-tertiary opacity-0 hover:text-text-secondary group-hover:opacity-100 transition-opacity cursor-pointer"
+                    >
+                      <Calendar size={12} />
+                    </button>
+                  )}
                   <button
                     onClick={() => deleteSubtask(task.id, subtask.id)}
                     className="rounded p-0.5 text-text-tertiary opacity-0 hover:text-priority-urgent group-hover:opacity-100 transition-opacity cursor-pointer"
